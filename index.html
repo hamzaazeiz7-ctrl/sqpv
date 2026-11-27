@@ -915,8 +915,8 @@ button.v19-due{box-shadow:0 0 0 2px #f59e0b}
     <div class="form-group full"><div class="action-group"><button type="button" class="btn btn-primary" onclick="saveDashboardConfigV183()">Enregistrer la configuration</button><button type="button" class="btn btn-light" onclick="resetDashboardConfigV183()">Configuration par défaut</button></div></div>
   </div>
 </div>
-<script>window.receivablePaid=window.receivablePaid||function(r){return Number(r.initialReceived||0)+(r.payments||[]).reduce(function(s,p){return s+Number(p.amount||0)},0)};</script>
-<script>
+<script type="text/plain" data-sqpv-app>window.receivablePaid=window.receivablePaid||function(r){return Number(r.initialReceived||0)+(r.payments||[]).reduce(function(s,p){return s+Number(p.amount||0)},0)};</script>
+<script type="text/plain" data-sqpv-app>
 const KEY='sqpv_v1';
 const BACKUP_KEY='sqpv_v1_daily_backup';
 const BACKUP_META_KEY='sqpv_v1_daily_backup_meta';
@@ -2364,7 +2364,7 @@ renderAll=function(){const r=_renderAllV179();try{renderPersonCurrentAccount();s
 localStorage.setItem(KEY,JSON.stringify(state));
 setTimeout(()=>{try{renderPersonCurrentAccount();syncChartSubcategories()}catch(e){console.error(e)}},0);
 </script>
-<script>
+<script type="text/plain" data-sqpv-app>
 /* V17.9.1 — conservation des provisions et rapports du compte courant */
 (function preserveManualProvisions(){
   state.advanced=state.advanced||{};
@@ -2393,7 +2393,7 @@ function generatePersonCurrentAccountReport(navigate=true){const box=document.ge
 async function printPersonCurrentAccount(){generatePersonCurrentAccountReport(true);if(typeof convertReportSvgsToImages==='function'){try{await convertReportSvgsToImages(document.getElementById('reportContent'));}catch(e){console.error(e)}}window.print();}
 function exportPersonCurrentAccountExcel(){const {rows,totals}=personAccountReportData();const summary=totals.map(x=>`<tr><td>${esc(x.person)}</td><td>${x.balance>=0?'À récupérer':'À rembourser'}</td><td>${Math.abs(x.balance)}</td></tr>`).join(''),detail=rows.map(x=>`<tr><td>${esc(x.person)}</td><td>${esc(x.date)}</td><td>${esc(x.direction)}</td><td>${esc(x.reason||'')}</td><td>${Number(x.amount||0)}</td><td>${Number(x.balance||0)}</td><td>${esc(x.note||'')}</td></tr>`).join('');const html=`<html><head><meta charset="UTF-8"></head><body><h2>Compte courant par personne</h2><h3>Synthèse</h3><table border="1"><tr><th>Personne</th><th>Situation</th><th>Solde</th></tr>${summary}</table><h3>Détail</h3><table border="1"><tr><th>Personne</th><th>Date</th><th>Sens</th><th>Motif</th><th>Montant</th><th>Solde cumulé</th><th>Observation</th></tr>${detail}</table></body></html>`;const blob=new Blob(['\ufeff'+html],{type:'application/vnd.ms-excel'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='SQPV_compte_courant_personnes_'+today()+'.xls';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);}
 </script>
-<script>
+<script type="text/plain" data-sqpv-app>
 /* V18.1 — Fiche complète par personne */
 function normPersonV181(v){return String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toLowerCase()}
 function personNamesV181(){
@@ -2445,7 +2445,7 @@ setTimeout(()=>{try{renderPersonProfile()}catch(e){console.error(e)}},0);
 </script>
 
 
-<script>
+<script type="text/plain" data-sqpv-app>
 /* V18.2 — rapprochement automatique des mouvements */
 state.reconciliations=Array.isArray(state.reconciliations)?state.reconciliations:[];
 function normV182(v){return String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim()}
@@ -2495,7 +2495,7 @@ registerExistingLinksV182();try{localStorage.setItem(KEY,JSON.stringify(state))}
 const _renderAllV182=renderAll;renderAll=function(){const r=_renderAllV182();try{renderPersonCurrentAccount()}catch(e){}return r};
 </script>
 
-<script>
+<script type="text/plain" data-sqpv-app>
 /* V18.3 corrigée — tableau de bord personnalisable. Module isolé, sans remplacement des fonctions existantes. */
 const DASHBOARD_METRICS_V183={
  cash:{label:'Trésorerie du mois',hint:'Report positif + solde mensuel'},
@@ -2614,7 +2614,7 @@ setTimeout(()=>{renderComparePresetsV185();setCompareModeV185()},0);
 
 </script>
 
-<script>
+<script type="text/plain" data-sqpv-app>
 /* Module isolé — détail des dépenses personnelles. Aucun remplacement des fonctions existantes. */
 function personalExpenseNormV186(v){return String(v??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim()}
 function personalExpenseBaseV186(){return (Array.isArray(state.operations)?state.operations:[]).filter(o=>o&&o.type==='Dépense'&&o.space==='Personnel'&&Number(o.amount||0)>0&&o.date)}
@@ -2638,7 +2638,7 @@ function exportPersonalExpensesPDFV186(){const box=document.getElementById('repo
 setTimeout(()=>{try{syncPersonalExpenseCategoriesV186();syncPersonalExpenseSubcategoriesV186()}catch(e){console.error('Détail dépenses personnelles',e)}},0);
 </script>
 
-<script>
+<script type="text/plain" data-sqpv-app>
 /* ===== SQPV V19 - Noyau : outils, graphiques, modèle de données ===== */
 (function(){
 'use strict';
@@ -5338,7 +5338,7 @@ setTimeout(()=>{try{V.remMaybeOpen()}catch(e){console.error('Rappels',e)}},500);
 })();
 
 </script>
-<script id="sqpvV191">
+<script type="text/plain" data-sqpv-app id="sqpvV191">
 /* V19.1 – Correctifs de données assistés : analyse → aperçu → application (sauvegarde préalable) → annulation. Aucune donnée n'est supprimée. */
 (function(){
 const E=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -5435,7 +5435,7 @@ window.V191={analyze,apply,init};
 try{init()}catch(e){console.error('V19.1',e)}
 })();
 </script>
-<script id="sqpvPdfImport">
+<script type="text/plain" data-sqpv-app id="sqpvPdfImport">
 /* V19.1 – Import du relevé bancaire PDF (Attijari/BS-like : DATE, LIBELLE, VALEUR, DEBIT, CREDIT). Lecture 100 % locale dans le navigateur. */
 (function(){
 function parseBankPdfPages(pages){
@@ -5532,7 +5532,7 @@ V.readFile=function(file){if(file&&(/\.pdf$/i.test(file.name)||file.type==='appl
 window.parseBankPdfPages=parseBankPdfPages;
 })();
 </script>
-<script id="sqpvV192">
+<script type="text/plain" data-sqpv-app id="sqpvV192">
 /* ===== SQPV V19.2 – Banque (journal, pointage, règles), import CSV/Excel, clôture guidée, sauvegarde auto, bilan mensuel ===== */
 (function(){
 'use strict';
@@ -5915,7 +5915,7 @@ if(typeof _rr==='function'){V.renderRecon=function(){const r=_rr.apply(this,argu
 const _an=V.analyseText;if(typeof _an==='function'){V.analyseText=function(){const r=_an.apply(this,arguments);try{const e=$('v192stage');if(e)e.innerHTML=stageHtml()}catch(x){}return r}}
 })();
 </script>
-<script id="sqpvV193">
+<script type="text/plain" data-sqpv-app id="sqpvV193">
 /* ===== SQPV V19.3 – Synchronisation chiffrée de bout en bout entre appareils (stockage : dépôt GitHub privé) =====
    Les données sont compressées puis chiffrées (AES-256-GCM, clé dérivée du mot de passe par PBKDF2) DANS l'appareil.
    Le dépôt ne contient qu'un fichier illisible. Fusion à trois voies (base, local, distant) : rien n'est écrasé. */
@@ -6130,7 +6130,7 @@ loadCfg();render();pill();
 if(S.cfg){if(S.pass){startPolling();schedule(1200)}else setStatus('ask','Saisissez le mot de passe de chiffrement pour reprendre la synchronisation.')}
 })();
 </script>
-<script>
+<script type="text/plain" data-sqpv-app>
 /* ============ V20 — Calendrier financier unifié + création d'échéances + affichage mobile ============ */
 (function(){
 'use strict';
@@ -7128,6 +7128,43 @@ function init(){
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(init,0));else setTimeout(init,0);
 })();
 
+</script>
+<script>
+/* Stockage SQPV : IndexedDB (quota large) au lieu de localStorage (5 Mo partagés par toutes les apps du site github.io).
+   Les clés « sqpv* » sont lues/écrites en mémoire (accès synchrone pour le code existant) puis enregistrées dans IndexedDB.
+   Au premier lancement, les anciennes données sont migrées automatiquement puis supprimées de localStorage. */
+(function(){
+  var blocks=[].slice.call(document.querySelectorAll('script[data-sqpv-app]'));
+  function runAll(){blocks.forEach(function(b){var s=document.createElement('script');if(b.id)s.id=b.id;s.textContent=b.textContent;b.parentNode.replaceChild(s,b)})}
+  var native=window.localStorage,PFX=/^sqpv/,MEM={},DIRTY={},DB=null,T=null,warned=false;
+  function has(k){return Object.prototype.hasOwnProperty.call(MEM,k)}
+  function openDB(){return new Promise(function(ok,ko){var r=indexedDB.open('sqpv_store_v1',1);r.onupgradeneeded=function(){r.result.createObjectStore('kv')};r.onsuccess=function(){ok(r.result)};r.onerror=function(){ko(r.error)};r.onblocked=function(){ko(new Error('IndexedDB bloquée'))}})}
+  function readAll(db){return new Promise(function(ok,ko){var t=db.transaction('kv'),c=t.objectStore('kv').openCursor(),out={};c.onsuccess=function(){var u=c.result;if(u){out[u.key]=u.value;u.continue()}};t.oncomplete=function(){ok(out)};t.onerror=t.onabort=function(){ko(t.error)}})}
+  function write(ops){return new Promise(function(ok,ko){var t=DB.transaction('kv','readwrite'),s=t.objectStore('kv');Object.keys(ops).forEach(function(k){if(ops[k]===null)s.delete(k);else s.put(ops[k],k)});t.oncomplete=ok;t.onerror=t.onabort=function(){ko(t.error)}})}
+  function flush(){clearTimeout(T);T=null;var ops=DIRTY;DIRTY={};if(!Object.keys(ops).length)return;
+    write(ops).catch(function(e){Object.keys(ops).forEach(function(k){if(!(k in DIRTY))DIRTY[k]=ops[k]});console.error('SQPV stockage',e);if(!warned){warned=true;alert('Impossible d’enregistrer les données dans le navigateur : '+((e&&e.message)||e)+'\nFaites un export JSON de sécurité.')}})}
+  function sched(){if(!T)T=setTimeout(flush,60)}
+  var SHIM={
+    getItem:function(k){k=String(k);return PFX.test(k)?(has(k)?MEM[k]:null):native.getItem(k)},
+    setItem:function(k,v){k=String(k);if(!PFX.test(k))return native.setItem(k,v);v=String(v);MEM[k]=v;DIRTY[k]=v;sched()},
+    removeItem:function(k){k=String(k);if(!PFX.test(k))return native.removeItem(k);delete MEM[k];DIRTY[k]=null;sched()},
+    clear:function(){Object.keys(MEM).forEach(function(k){SHIM.removeItem(k)})},
+    key:function(i){return Object.keys(MEM)[i]||null}
+  };
+  Object.defineProperty(SHIM,'length',{get:function(){return Object.keys(MEM).length}});
+  if(!window.indexedDB){runAll();return}
+  openDB().then(function(db){DB=db;return readAll(db)}).then(function(stored){
+    MEM=stored;var mig={},legacy=[];
+    for(var i=0;i<native.length;i++){var k=native.key(i);if(PFX.test(k))legacy.push(k)}
+    legacy.forEach(function(k){if(!has(k)){var v=native.getItem(k);MEM[k]=v;mig[k]=v}});
+    return (Object.keys(mig).length?write(mig):Promise.resolve()).then(function(){legacy.forEach(function(k){try{native.removeItem(k)}catch(e){}})});
+  }).then(function(){
+    Object.defineProperty(window,'localStorage',{configurable:true,enumerable:true,get:function(){return SHIM}});
+    window.__sqpvStore={flush:flush,mem:function(){return MEM}};
+    addEventListener('pagehide',flush);document.addEventListener('visibilitychange',function(){if(document.hidden)flush()});
+    runAll();
+  }).catch(function(e){console.error('SQPV : IndexedDB indisponible, repli sur localStorage',e);runAll()});
+})();
 </script>
 <script>if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script>
 </body></html>
